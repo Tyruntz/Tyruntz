@@ -4,7 +4,21 @@
 
 ![Available](https://img.shields.io/badge/Status-Available%20for%20remote%20work-brightgreen?style=flat-square)
 
-I build production-ready AI systems and web applications — from NLP pipelines and LLM fine-tuning to backend APIs and WhatsApp automation. I care about shipping reliable software that solves real problems.
+---
+
+My path into AI started with a real frustration: I work at an administrative services firm handling taxation and licensing, and I spent years watching manual processes that had no business being done by humans. That frustration pushed me into freelance — and eventually into fine-tuning a 7B-parameter language model for my S.Kom thesis, because that felt like the realest problem I could actually ship end-to-end.
+
+I understand how real business workflows operate, not just the code layer. That's what I bring into every system I build — from model training and deployment to the person sitting on the other end wondering why their job still requires a spreadsheet.
+
+---
+
+## What I build
+
+- AI-powered learning systems and LLM-backed chatbots
+- Business automation tools (WhatsApp bots, workflow automation)
+- NLP pipelines and classification systems
+- Full-stack web platforms with production-grade backends
+- Internal tools for real-world operational problems
 
 ---
 
@@ -17,6 +31,8 @@ I build production-ready AI systems and web applications — from NLP pipelines 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
 ![GCP](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=google-cloud&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 
 ---
 
@@ -24,56 +40,50 @@ I build production-ready AI systems and web applications — from NLP pipelines 
 
 | | | |
 |---|---|---|
-| **7B params** — Llama2 fine-tuned | **80%+ accuracy** — AgriBot NLP target | **UTC+7** — async-friendly timezone |
+| **7B params** — Llama2 fine-tuned (QLoRA) | **80%+ accuracy** — AgriBot NLP target | **UTC+7** — async-friendly timezone |
+
+---
+
+## Engineering mindset
+
+I like building systems that are practical before they're elegant — things that work for the person using them, not just impressive in a demo. I care about the full stack: training a model means nothing if the deployment breaks, and a beautiful frontend means nothing if the backend can't scale.
 
 ---
 
 ## Featured projects
 
+### VocaboostAI — End-to-End AI English Learning Platform
+> 🟢 Live in production · S.Kom thesis project
+
+A full-stack intelligent tutoring system combining a QLoRA fine-tuned Llama2-7B chatbot, hybrid NLP exercise engine, real-time session tracking, and a Supabase-backed admin dashboard. Deployed via Docker on RunPod GPU infrastructure.
+
+- Fine-tuned Llama2-7B with QLoRA (PEFT, 4-bit bitsandbytes) — served via FastAPI on RunPod
+- Multi-layer AI pipeline: Llama2 → Gemini refinement → HuggingFace Space secondary endpoint
+- Full CI/CD: GitHub Actions → DockerHub → RunPod
+
+`Python` `PyTorch` `HuggingFace` `QLoRA` `FastAPI` `Astro.js` `React` `Supabase` `Docker` `RunPod`
+
+🔗 [vocaboostAI](https://github.com/Tyruntz/vocaboostAI)
+
+---
+
 ### MedCrypto — End-to-End Encrypted Medical Consultation Platform
-> 🟢 Live: [medcrypto.duckdns.org](https://medcrypto.duckdns.org)
+> 🟢 Live demo available
 
-A web-based telemedicine platform where patient–doctor messages are encrypted **client-side** before reaching the server. The server stores only ciphertext — plaintext never touches the database or backend logs.
+Patient–doctor messaging platform where all messages are encrypted client-side before reaching the server — AES-256-CBC via CryptoJS, two-layer key hierarchy (DEK + KEK), plaintext never stored in the database.
 
-- AES-256-CBC client-side encryption via CryptoJS — zero server-side plaintext exposure
-- Two-layer key hierarchy: DEK (Data Encryption Key) wrapped by KEK (Key Encryption Key)
-- Full production stack: Flask + Gunicorn + Nginx + PostgreSQL + Docker Compose
-- TLS 1.3 termination, Nginx rate limiting (5 req/min/IP), cryptographically random IV per message
-- Automated deploy script with secret generation, DB migration, and health checks
+- Full production stack: Flask + Gunicorn + Nginx + PostgreSQL + Docker Compose + Let's Encrypt
+- Rate limiting, TLS 1.3, cryptographically random IV per message
+- Automated deployment script with secret generation, DB migration, and health checks
 
-**Threat model highlights:**
-| Threat | Mitigation |
-|---|---|
-| Database breach | Only encrypted blobs stored — no plaintext |
-| Network interception | TLS 1.3 + AES-256 double layer |
-| Brute force login | Nginx rate limiting per IP |
-| Key leakage | DEK/KEK separation; DEK volatile in browser memory |
-
-`Python/Flask` `AES-256-CBC` `E2E Encryption` `PostgreSQL` `Docker` `Nginx` `Let's Encrypt` `CryptoJS`
+`Python/Flask` `AES-256-CBC` `E2E Encryption` `PostgreSQL` `Docker` `Nginx`
 
 🔗 [med-crypto-prod](https://github.com/Tyruntz/med-crypto-prod)
 
 ---
 
-### Coffee Shop Booking & Reservation System
-Full-stack web app for a coffee shop — online table reservations, menu ordering, and integrated payment processing via Midtrans payment gateway.
-
-- Real-time reservation management with status tracking
-- Midtrans payment gateway integration (Snap API)
-- Admin dashboard for order & table management
-
-`JavaScript` `PHP` `Midtrans API` `Payment Gateway`
-
-🔗 [project-kerjapraktek](https://github.com/Tyruntz/project-kerjapraktek)
-
----
-
 ### AgriBot — Plant Disease Classifier
-NLP-based text classifier that identifies plant diseases from natural language input. Built for Indonesian agricultural context with TF-IDF feature extraction and a custom preprocessing pipeline.
-
-- TF-IDF vectorization with domain-specific stopword handling
-- Target: 80%+ classification accuracy
-- Designed for low-resource deployment environments
+NLP-based text classifier for Indonesian agricultural use cases. TF-IDF feature extraction with custom preprocessing pipeline. Target: 80%+ accuracy on disease identification from text input.
 
 `Python` `NLP` `TF-IDF` `Scikit-learn`
 
@@ -81,35 +91,17 @@ NLP-based text classifier that identifies plant diseases from natural language i
 
 ---
 
-### VocaboostAI — End-to-End AI English Learning Platform (S.Kom Thesis)
-> 🟢 Live in production
+### Coffee Shop Booking & Reservation System
+Full-stack web app with online table reservations, menu ordering, and Midtrans payment gateway integration (Snap API). Includes real-time reservation management and admin dashboard.
 
-A full-stack AI-powered English grammar learning platform — from LLM fine-tuning to production deployment. Built as an S.Kom thesis, it integrates a QLoRA fine-tuned Llama2-7B chatbot, an NLP exercise system, real-time progress tracking, and a Supabase-backed admin dashboard — all shipped to production via Docker on RunPod.
+`JavaScript` `PHP` `Midtrans API` `Payment Gateway`
 
-**What I actually built:**
-- Fine-tuned Llama2-7B with QLoRA (PEFT, 4-bit bitsandbytes) for domain-specific English tutoring — served via FastAPI on a Dockerized RunPod endpoint
-- Secondary AI layer: Gemini-backed refinement pipeline chained after Llama2 output for improved response quality
-- Hybrid exercise engine: on-demand Gemini question generation + Supabase-backed question bank, with AI-generated questions auto-saved to DB
-- Full user session tracking: per-question progress, accuracy metrics, session replay, and admin statistics dashboard
-- Row-level security (RLS) on Supabase, service role separation (anon vs. admin client), and JWT-gated API routes
-- CI/CD via GitHub Actions → Docker build → DockerHub → RunPod GPU inference endpoint
-
-**Architecture:**
-```
-Browser (Astro.js + React) → Supabase (Auth + DB + RLS)
-→ FastAPI (Llama2-7B QLoRA, Docker, RunPod GPU)
-→ Hugging Face Space (secondary NLP endpoint)
-→ Gemini API (translation + response refinement)
-```
-
-`Python` `PyTorch` `HuggingFace` `QLoRA/PEFT` `bitsandbytes` `Llama2-7B` `Gemini API` `FastAPI` `Astro.js` `React` `Supabase` `PostgreSQL` `Docker` `RunPod` `GitHub Actions`
-
-🔗 [vocaboostAI](https://github.com/Tyruntz/vocaboostAI) · [vocaboostAI-Image](https://github.com/Tyruntz/vocaboostAI-Image)
+🔗 [project-kerjapraktek](https://github.com/Tyruntz/project-kerjapraktek)
 
 ---
 
 ### Credit Scoring Model
-Machine learning model for credit risk assessment. Evaluates applicant data to predict creditworthiness — built for cooperative/CU (Credit Union) lending context.
+Machine learning model for credit risk assessment built for a Credit Union (CU) lending context. Evaluates applicant data to predict creditworthiness.
 
 `Machine Learning` `Python` `Classification`
 
@@ -141,5 +133,5 @@ Async-first. I document my work, communicate proactively, and hit deadlines. Exp
 
 ---
 
-📧 Open for contracts — reach out via GitHub Issues or [email]
-💼 [LinkedIn](#) · 🌐 [Portfolio](#)
+📧 Open for contracts — reach out via GitHub Issues
+🌐 Portfolio: [add your link here]
