@@ -134,4 +134,3 @@ Async-first. I document my work, communicate proactively, and hit deadlines. Exp
 ---
 
 📧 Open for contracts — reach out via GitHub Issues
-🌐 Portfolio: [add your link here]
